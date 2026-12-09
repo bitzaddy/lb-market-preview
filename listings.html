@@ -1,0 +1,531 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search Listings | LB Market</title>
+
+<style>
+:root {
+--navy:#071d3d;
+--orange:#ff7900;
+--ink:#14213a;
+--muted:#68758a;
+--line:#e6eaf0;
+}
+
+* {box-sizing:border-box}
+
+body {
+margin:0;
+font-family:Arial,sans-serif;
+color:var(--ink);
+background:#f7f8fb;
+}
+
+a {text-decoration:none;color:inherit}
+
+header {
+background:var(--navy);
+color:white;
+padding:15px 5%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo {
+font-size:26px;
+font-weight:900;
+font-style:italic;
+}
+
+.logo span {color:var(--orange)}
+
+nav {
+display:flex;
+gap:22px;
+align-items:center;
+font-size:14px;
+font-weight:bold;
+}
+
+.post {
+background:var(--orange);
+padding:11px 16px;
+border-radius:8px;
+}
+
+.container {
+max-width:1200px;
+margin:auto;
+padding:25px 18px;
+}
+
+h1 {
+font-size:27px;
+margin:0 0 7px;
+}
+
+.subtitle {
+color:var(--muted);
+margin:0 0 20px;
+}
+
+.searchbox {
+background:white;
+padding:15px;
+border:1px solid var(--line);
+border-radius:12px;
+display:grid;
+grid-template-columns:1fr 220px 120px;
+gap:10px;
+position:relative;
+}
+
+input,select {
+width:100%;
+padding:13px;
+border:1px solid #dce2eb;
+border-radius:8px;
+background:white;
+min-width:0;
+}
+
+button {
+background:var(--orange);
+color:white;
+border:0;
+border-radius:8px;
+padding:12px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.suggestions {
+display:none;
+position:absolute;
+top:60px;
+left:15px;
+width:calc(100% - 280px);
+background:white;
+z-index:5;
+box-shadow:0 8px 20px #0002;
+border-radius:8px;
+overflow:hidden;
+}
+
+.suggestions.show {display:block}
+
+.suggestions button {
+display:block;
+width:100%;
+text-align:left;
+background:white;
+color:var(--ink);
+border-radius:0;
+border-bottom:1px solid #eee;
+}
+
+.suggestions button:hover {
+background:#fff1e5;
+}
+
+.filters {
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin:20px 0;
+}
+
+.filters select {
+width:auto;
+min-width:150px;
+}
+
+.results-head {
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+margin:22px 0;
+}
+
+.results-head h2 {
+font-size:20px;
+margin:0;
+}
+
+.grid {
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:17px;
+}
+
+.card {
+background:white;
+border:1px solid var(--line);
+border-radius:12px;
+overflow:hidden;
+}
+
+.card img {
+width:100%;
+height:180px;
+object-fit:cover;
+display:block;
+}
+
+.details {padding:13px}
+
+.details h3 {
+font-size:16px;
+margin:0 0 8px;
+}
+
+.location {
+color:var(--muted);
+font-size:13px;
+}
+
+.price {
+color:#e95b00;
+font-size:20px;
+font-weight:900;
+margin:9px 0;
+}
+
+.empty {
+background:white;
+border:1px solid var(--line);
+padding:35px 20px;
+border-radius:12px;
+text-align:center;
+grid-column:1/-1;
+}
+
+.empty h3 {margin-top:0}
+
+.empty p {
+color:var(--muted);
+line-height:1.6;
+}
+
+.empty a {
+display:inline-block;
+background:var(--orange);
+color:white;
+padding:12px 18px;
+border-radius:8px;
+font-weight:bold;
+}
+
+footer {
+background:var(--navy);
+color:white;
+text-align:center;
+padding:25px;
+margin-top:45px;
+}
+
+@media(max-width:700px) {
+header {padding:14px 16px}
+nav {gap:10px;font-size:12px}
+nav a:not(.post) {display:none}
+.logo {font-size:22px}
+.container {padding:22px 14px}
+h1 {font-size:23px}
+
+.searchbox {
+grid-template-columns:1fr 1fr;
+}
+
+.searchbox input {grid-column:1/-1}
+.searchbox button {grid-column:1/-1}
+
+.suggestions {
+top:60px;
+width:calc(100% - 30px);
+}
+
+.filters select {
+flex:1;
+min-width:120px;
+}
+
+.grid {
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;
+}
+
+.card img {height:120px}
+.details {padding:9px}
+.details h3 {font-size:13px}
+.price {font-size:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a class="logo" href="index.html">LB<span>MARKET</span></a>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="listings.html">Listings</a>
+<a href="post-ad.html" class="post">Post Ad +</a>
+</nav>
+</header>
+
+<main class="container">
+
+<h1>Find What You're Looking For</h1>
+
+<p class="subtitle">
+Explore listings across all 36 Nigerian states and the FCT.
+</p>
+
+<form class="searchbox" id="searchForm">
+
+<input
+id="query"
+placeholder="Search properties, vehicles, phones..."
+autocomplete="off"
+>
+
+<div class="suggestions" id="suggestions"></div>
+
+<select id="location">
+<option value="">All 36 States + FCT</option>
+<option>Abia</option>
+<option>Adamawa</option>
+<option>Akwa Ibom</option>
+<option>Anambra</option>
+<option>Bauchi</option>
+<option>Bayelsa</option>
+<option>Benue</option>
+<option>Borno</option>
+<option>Cross River</option>
+<option>Delta</option>
+<option>Ebonyi</option>
+<option>Edo</option>
+<option>Ekiti</option>
+<option>Enugu</option>
+<option>Gombe</option>
+<option>Imo</option>
+<option>Jigawa</option>
+<option>Kaduna</option>
+<option>Kano</option>
+<option>Katsina</option>
+<option>Kebbi</option>
+<option>Kogi</option>
+<option>Kwara</option>
+<option>Lagos</option>
+<option>Nasarawa</option>
+<option>Niger</option>
+<option>Ogun</option>
+<option>Ondo</option>
+<option>Osun</option>
+<option>Oyo</option>
+<option>Plateau</option>
+<option>Rivers</option>
+<option>Sokoto</option>
+<option>Taraba</option>
+<option>Yobe</option>
+<option>Zamfara</option>
+<option>Abuja (FCT)</option>
+</select>
+
+<button type="submit">Search</button>
+
+</form>
+
+<div class="filters">
+
+<select id="category">
+<option value="">All Categories</option>
+<option>Properties</option>
+<option>Vehicles</option>
+<option>Vehicle Parts</option>
+<option>Gadgets</option>
+<option>Electronics</option>
+<option>Shortlets</option>
+<option>Building Materials</option>
+<option>General Goods</option>
+</select>
+
+<select id="sort">
+<option value="">Sort Listings</option>
+<option value="low">Price: Low to High</option>
+<option value="high">Price: High to Low</option>
+</select>
+
+</div>
+
+<div class="results-head">
+<h2 id="heading">Available Listings</h2>
+<span id="count"></span>
+</div>
+
+<div class="grid" id="results">
+
+<div class="empty">
+<h3>Welcome to LB Market</h3>
+<p>
+Your search results will appear here as advertisers post their listings.
+</p>
+<a href="post-ad.html">Post the First Advert</a>
+</div>
+
+</div>
+
+</main>
+
+<footer>
+<strong>LB MARKET</strong>
+<br>
+Buy. Sell. Rent. Find It All.
+</footer>
+
+<script>
+
+const categories = [
+"Properties",
+"Vehicles",
+"Vehicle Parts",
+"Gadgets",
+"Electronics",
+"Shortlets",
+"Building Materials",
+"General Goods"
+];
+
+const params = new URLSearchParams(window.location.search);
+
+const query = document.getElementById("query");
+const locationSelect = document.getElementById("location");
+const categorySelect = document.getElementById("category");
+const suggestions = document.getElementById("suggestions");
+
+query.value = params.get("q") || "";
+locationSelect.value = params.get("location") || "";
+categorySelect.value = params.get("category") || "";
+
+function autocomplete() {
+
+const typed = query.value.trim().toLowerCase();
+
+suggestions.innerHTML = "";
+
+if (!typed) {
+suggestions.classList.remove("show");
+return;
+}
+
+const matches = categories.filter(category =>
+category.toLowerCase().includes(typed)
+);
+
+if (!matches.length) {
+suggestions.classList.remove("show");
+return;
+}
+
+matches.forEach(category => {
+
+const button = document.createElement("button");
+
+button.type = "button";
+button.textContent = category;
+
+button.onclick = () => {
+query.value = category;
+suggestions.classList.remove("show");
+};
+
+suggestions.appendChild(button);
+
+});
+
+suggestions.classList.add("show");
+
+}
+
+query.addEventListener("input", autocomplete);
+
+document.addEventListener("click", event => {
+if (!event.target.closest(".searchbox")) {
+suggestions.classList.remove("show");
+}
+});
+
+document.getElementById("searchForm").addEventListener("submit", event => {
+
+event.preventDefault();
+
+const p = new URLSearchParams();
+
+if (query.value.trim()) {
+p.set("q", query.value.trim());
+}
+
+if (locationSelect.value) {
+p.set("location", locationSelect.value);
+}
+
+if (categorySelect.value) {
+p.set("category", categorySelect.value);
+}
+
+window.location.href = "listings.html?" + p.toString();
+
+});
+
+function updatePage() {
+
+const q = params.get("q") || "";
+const category = params.get("category") || "";
+const location = params.get("location") || "";
+
+const heading = document.getElementById("heading");
+const results = document.getElementById("results");
+const count = document.getElementById("count");
+
+heading.textContent = category || q || "Available Listings";
+
+count.textContent = location
+? "Location: " + location
+: "Nationwide";
+
+results.innerHTML = "";
+
+const empty = document.createElement("div");
+empty.className = "empty";
+
+const title = document.createElement("h3");
+title.textContent = "No listings available yet";
+
+const message = document.createElement("p");
+
+message.textContent = location
+? "There are no listings available in " + location + " yet. Be the first to advertise here."
+: "There are no matching adverts yet. Be the first to advertise on LB Market.";
+
+const link = document.createElement("a");
+link.href = "post-ad.html";
+link.textContent = "Advertise on LB Market";
+
+empty.append(title, message, link);
+
+results.appendChild(empty);
+
+}
+
+updatePage();
+
+</script>
+
+</body>
+</html>
