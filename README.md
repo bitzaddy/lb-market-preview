@@ -1,20 +1,18 @@
-# LB Market front-end preview
+# LB Market — upgraded front-end preview
 
-This is a static front-end prototype for reviewing the LB Market layout.
+Upload the contents of this folder (not the ZIP file itself) into the root of the existing `lb-market-preview` GitHub repository.
 
-## Files
-- `index.html` — homepage, search/location selector, eight categories and page sections.
-- `category.html` — reusable category/listing page.
-- `post-ad.html` — initial advert form preview.
-- `premium.html` — Premium Ads information page.
+Files:
+- `index.html` — redesigned responsive homepage
+- `category.html` — reusable category/search results page
+- `post-ad.html` — advert form preview
+- `premium.html` — Premium Ads information page
+- `assets/` — generated sample photographs used in the design
 
-## Publish on GitHub Pages
-1. Create a GitHub repository named `lb-market-preview`.
-2. Upload these files into the repository's root (main) directory.
-3. Open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select branch **main** and folder **/(root)**, then Save.
-6. Wait for GitHub Pages to publish the site.
+After uploading, commit the changes to `main`. GitHub Pages is already configured to publish from `main / (root)`.
 
-## Preview limitations
-This is a front-end prototype. It uses sample interface content; registration, live search, listing storage, messaging, image uploads and payments require a backend and are not connected yet.
+Important: Listing titles, prices, locations, views and contact counts shown on the homepage are demonstration content for layout review only. They are not real adverts. Search routes to a results page, but live inventory, accounts, messaging, database storage and payments are not connected yet.
+
+
+## Localised visual update
+The homepage hero now features a Black Nigerian couple in a Nigerian-style property and vehicle setting. Product-only listing photos remain product-focused; they do not depict people. Replace sample imagery with genuine advertiser-approved photos as listings go live.
