@@ -1,184 +1,75 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LB Market | Buy. Sell. Rent. Find It All.</title>
-
 <style>
-:root{
---navy:#071d3d;
---navy2:#102d55;
---orange:#ff7900;
---ink:#101b31;
---muted:#667085;
---line:#e6eaf0;
---white:#fff;
---bg:#f7f8fb
-}
+:root{--navy:#071d3d;--navy2:#102d55;--orange:#ff7900;--ink:#101b31;--muted:#667085;--line:#e6eaf0;--white:#fff;--bg:#f7f8fb}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-margin:0;background:var(--white);
-font-family:Arial,Helvetica,sans-serif;color:var(--ink)
-}
+body{margin:0;background:#fff;font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
 a{text-decoration:none;color:inherit}
 button,select,input{font:inherit}
 .wrap{max-width:1540px;margin:auto;padding:0 4.2%}
-
-header{
-height:76px;background:var(--navy);color:white;
-display:flex;align-items:center;justify-content:space-between;
-padding:0 4.2%;gap:20px
-}
-.brand{
-font-weight:900;font-style:italic;
-font-size:clamp(23px,2.5vw,36px);
-letter-spacing:-1.5px;white-space:nowrap
-}
+header{height:76px;background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 4.2%;gap:20px}
+.brand{font-weight:900;font-style:italic;font-size:clamp(23px,2.5vw,36px);letter-spacing:-1.5px;white-space:nowrap}
 .brand span{color:var(--orange)}
-.tagline{
-display:block;font-size:10px;font-style:normal;
-letter-spacing:0;text-align:center;
-font-weight:500;margin-top:-3px
-}
-nav{
-display:flex;align-items:center;
-gap:clamp(12px,2vw,30px);
-font-size:14px;font-weight:700
-}
+.tagline{display:block;font-size:10px;font-style:normal;letter-spacing:0;text-align:center;font-weight:500;margin-top:-3px}
+nav{display:flex;align-items:center;gap:clamp(12px,2vw,30px);font-size:14px;font-weight:700}
 nav a{white-space:nowrap}
-nav a.active{
-color:var(--orange);
-border-bottom:3px solid var(--orange);
-padding:27px 0 22px
-}
+nav a.active{color:var(--orange);border-bottom:3px solid var(--orange);padding:27px 0 22px}
 .nav-actions{display:flex;align-items:center;gap:13px}
 .login{border:1px solid #d8e1ef;border-radius:10px;padding:10px 19px}
 .post{background:var(--orange);padding:12px 18px;border-radius:10px;font-weight:800}
 .bell{font-size:21px}
-
-.hero{
-min-height:270px;color:white;
-background:
-linear-gradient(90deg,rgba(4,22,49,.98) 0%,rgba(4,22,49,.82) 34%,rgba(4,22,49,.05) 75%),
-url('hero-home-car-phone.jpg') center 48%/cover no-repeat;
-display:flex;align-items:center
-}
+.hero{min-height:270px;color:white;background:linear-gradient(90deg,rgba(4,22,49,.98) 0%,rgba(4,22,49,.82) 34%,rgba(4,22,49,.05) 75%),url('hero-home-car-phone.jpg') center 48%/cover no-repeat;display:flex;align-items:center}
 .hero-inner{width:100%;padding-top:28px;padding-bottom:24px}
-.hero h1{
-font-size:clamp(30px,3.1vw,48px);
-line-height:1.03;margin:0 0 9px;
-max-width:570px;letter-spacing:-1.4px
-}
+.hero h1{font-size:clamp(30px,3.1vw,48px);line-height:1.03;margin:0 0 9px;max-width:570px;letter-spacing:-1.4px}
 .hero h1 span{color:var(--orange)}
 .hero p{font-size:17px;line-height:1.35;margin:0 0 16px;max-width:570px}
-
-.search{
-max-width:830px;background:white;border-radius:40px;
-padding:6px;display:grid;
-grid-template-columns:1fr 190px 150px;
-gap:5px;box-shadow:0 7px 22px #00112b40
-}
-.search input,.search select{
-border:0;outline:0;min-width:0;
-padding:12px 14px;color:var(--ink);background:white
-}
+.search{max-width:830px;background:white;border-radius:40px;padding:6px;display:grid;grid-template-columns:1fr 190px 150px;gap:5px;box-shadow:0 7px 22px #00112b40;position:relative}
+.search input,.search select{border:0;outline:0;min-width:0;padding:12px 14px;color:var(--ink);background:white}
 .search select{border-left:1px solid var(--line)}
-.search button{
-border:0;border-radius:30px;background:var(--orange);
-color:white;font-weight:800;padding:12px 20px;cursor:pointer
-}
-
-.categories{
-display:grid;grid-template-columns:repeat(8,minmax(0,1fr));
-gap:12px;padding-top:16px;padding-bottom:20px
-}
-.cat{
-min-height:102px;border:1px solid #edf0f5;
-border-radius:13px;box-shadow:0 4px 9px #12234415;
-display:flex;flex-direction:column;align-items:center;
-justify-content:center;gap:5px;text-align:center;
-font-weight:800;font-size:14px;padding:8px;
-background:white;transition:.18s
-}
-.cat:hover,.listing:hover{
-transform:translateY(-3px);box-shadow:0 9px 20px #10234420
-}
+.search button{border:0;border-radius:30px;background:var(--orange);color:white;font-weight:800;padding:12px 20px;cursor:pointer}
+.suggestions{display:none;position:absolute;top:100%;left:8px;right:8px;margin-top:7px;background:white;color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 25px #00112b25;z-index:20;overflow:hidden}
+.suggestions.show{display:block}
+.suggestion{display:block;width:100%;padding:12px 16px;text-align:left;border:0;background:white;cursor:pointer;color:var(--ink)}
+.suggestion:hover{background:#fff2e6;color:#b94f00}
+.suggestion small{display:block;color:#788397;font-size:11px;margin-top:3px}
+.categories{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;padding-top:16px;padding-bottom:20px}
+.cat{min-height:102px;border:1px solid #edf0f5;border-radius:13px;box-shadow:0 4px 9px #12234415;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;font-weight:800;font-size:14px;padding:8px;background:white;transition:.18s}
+.cat:hover,.listing:hover{transform:translateY(-3px);box-shadow:0 9px 20px #10234420}
 .cat .ico{font-size:31px;line-height:1.1}
-
 .section{padding:12px 0 24px}
-.section-head{
-display:flex;align-items:center;justify-content:space-between;
-gap:15px;margin:0 0 13px
-}
-.section-head h2{
-font-size:clamp(21px,2vw,28px);
-margin:0;color:var(--ink);letter-spacing:-.6px
-}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:0 0 13px}
+.section-head h2{font-size:clamp(21px,2vw,28px);margin:0;color:var(--ink);letter-spacing:-.6px}
 .section-head p{display:inline;color:#46536a;font-size:14px;margin-left:12px}
 .view{font-size:14px;font-weight:800;white-space:nowrap}
 .flame{color:var(--orange)}
-
-.hot-grid{
-display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px
-}
-.listing{
-border:1px solid var(--line);border-radius:12px;
-overflow:hidden;background:white;
-box-shadow:0 4px 12px #10234412;
-transition:.18s;min-width:0
-}
+.hot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.listing{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:white;box-shadow:0 4px 12px #10234412;transition:.18s;min-width:0}
 .photo{height:142px;position:relative;background:#e8edf4}
 .photo img{width:100%;height:100%;object-fit:cover;display:block}
-.pill{
-position:absolute;left:11px;top:9px;
-background:#ed1c24;color:white;font-size:11px;
-font-weight:900;padding:6px 10px;border-radius:18px
-}
-.heart{
-position:absolute;right:10px;top:8px;color:white;
-font-size:25px;text-shadow:0 2px 4px #000
-}
+.pill{position:absolute;left:11px;top:9px;background:#ed1c24;color:white;font-size:11px;font-weight:900;padding:6px 10px;border-radius:18px}
+.heart{position:absolute;right:10px;top:8px;color:white;font-size:25px;text-shadow:0 2px 4px #000}
 .info{padding:10px 13px 11px}
-.info h3{
-font-size:15px;margin:0 0 5px;
-white-space:nowrap;overflow:hidden;text-overflow:ellipsis
-}
+.info h3{font-size:15px;margin:0 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .location{font-size:12px;color:#354156;margin-bottom:4px}
 .price{font-size:19px;color:#ef4d00;font-weight:900;margin:3px 0 7px}
-.stats{
-display:flex;justify-content:space-between;gap:8px;
-font-size:11px;color:#3d4758;
-border-top:1px solid #edf0f4;padding-top:7px
-}
+.stats{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#3d4758;border-top:1px solid #edf0f4;padding-top:7px}
 .dots{display:flex;justify-content:center;gap:10px;padding:13px}
 .dots i{width:10px;height:10px;background:#aeb6c3;border-radius:50%}
 .dots i:first-child{background:var(--orange)}
-.recent-grid{
-display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:13px
-}
+.recent-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:13px}
 .recent-grid .photo{height:118px}
-
-footer{
-background:var(--navy);color:#e4eaf4;
-padding:28px 4.2%;margin-top:24px
-}
+footer{background:var(--navy);color:#e4eaf4;padding:28px 4.2%;margin-top:24px}
 .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .foot small{color:#b8c4d5}
 .mobile-menu{display:none}
-.notice{
-display:none;background:#fff5e9;color:#713700;
-border-radius:8px;padding:10px 14px;margin-top:10px;font-size:13px
-}
-
-@media(max-width:1050px){
-header{padding:0 3%}
-nav{gap:12px}
-.categories{grid-template-columns:repeat(4,1fr)}
-.recent-grid{grid-template-columns:repeat(3,1fr)}
-}
+.notice{display:none;background:#fff5e9;color:#713700;border-radius:8px;padding:10px 14px;margin-top:10px;font-size:13px}
+@media(max-width:1050px){header{padding:0 3%}nav{gap:12px}.categories{grid-template-columns:repeat(4,1fr)}.recent-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:700px){
 header{height:64px;padding:0 16px}
 .mobile-menu{display:block;font-size:24px}
@@ -192,14 +83,10 @@ nav{display:none}
 .hero p{font-size:14px;max-width:330px}
 .search{grid-template-columns:1fr 1fr;border-radius:14px}
 .search input{grid-column:1/-1}
-.search select{
-border-left:0;border-top:1px solid var(--line);font-size:13px
-}
+.search select{border-left:0;border-top:1px solid var(--line);font-size:13px}
 .search button{padding:11px}
-.categories{
-grid-template-columns:repeat(4,1fr);
-gap:8px;padding-top:12px
-}
+.suggestions{top:48px}
+.categories{grid-template-columns:repeat(4,1fr);gap:8px;padding-top:12px}
 .cat{min-height:82px;font-size:11px;padding:6px}
 .cat .ico{font-size:25px}
 .section{padding:10px 0 18px}
@@ -218,17 +105,10 @@ gap:8px;padding-top:12px
 }
 </style>
 </head>
-
 <body>
-
 <header>
 <div class="mobile-menu" aria-label="Menu">☰</div>
-
-<a class="brand" href="index.html">
-LB<span>MARKET</span>
-<small class="tagline">Buy. Sell. Rent. Find It All.</small>
-</a>
-
+<a class="brand" href="index.html">LB<span>MARKET</span><small class="tagline">Buy. Sell. Rent. Find It All.</small></a>
 <nav>
 <a class="active" href="index.html">Home</a>
 <a href="listings.html">Listings⌄</a>
@@ -236,317 +116,146 @@ LB<span>MARKET</span>
 <a href="#how">How It Works</a>
 <a href="#help">Help</a>
 </nav>
-
-<div class="nav-actions">
-<span class="bell">♧</span>
-<a class="login" href="login.html">Login</a>
-<a class="post" href="post-ad.html">Post Ad +</a>
-</div>
+<div class="nav-actions"><span class="bell">♧</span><a class="login" href="login.html">Login</a><a class="post" href="post-ad.html">Post Ad +</a></div>
 </header>
 
 <main>
-
 <section class="hero">
 <div class="wrap hero-inner">
-
-<h1>Nigeria’s Multi-Category<br>
-<span>Online Marketplace</span></h1>
-
-<p>
-Properties, Vehicles, Gadgets, Electronics,<br>
-Shortlets, Building Materials, General Goods &amp; More.
-</p>
+<h1>Nigeria’s Multi-Category<br><span>Online Marketplace</span></h1>
+<p>Properties, Vehicles, Gadgets, Electronics,<br>Shortlets, Building Materials, General Goods &amp; More.</p>
 
 <form class="search" id="searchForm">
-<input id="query" name="q"
-placeholder="Search for houses, cars, phones, building materials..."
-aria-label="Search listings">
+<input id="query" name="q" placeholder="Search houses, vehicles, phones, building materials..." aria-label="Search listings" autocomplete="off">
+<div class="suggestions" id="suggestions"></div>
 
 <select id="location" name="location">
-<option value="">All Locations</option>
-<option>Lagos</option>
+<option value="">All 36 States + FCT</option>
+<option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option>
+<option>Anambra</option><option>Bauchi</option><option>Bayelsa</option>
+<option>Benue</option><option>Borno</option><option>Cross River</option>
+<option>Delta</option><option>Ebonyi</option><option>Edo</option>
+<option>Ekiti</option><option>Enugu</option><option>Gombe</option>
+<option>Imo</option><option>Jigawa</option><option>Kaduna</option>
+<option>Kano</option><option>Katsina</option><option>Kebbi</option>
+<option>Kogi</option><option>Kwara</option><option>Lagos</option>
+<option>Nasarawa</option><option>Niger</option><option>Ogun</option>
+<option>Ondo</option><option>Osun</option><option>Oyo</option>
+<option>Plateau</option><option>Rivers</option><option>Sokoto</option>
+<option>Taraba</option><option>Yobe</option><option>Zamfara</option>
 <option>Abuja (FCT)</option>
-<option>Rivers</option>
-<option>Delta</option>
-<option>Ogun</option>
-<option>Oyo</option>
-<option>Kano</option>
-<option>Enugu</option>
 </select>
-
 <button type="submit">Search</button>
 </form>
-
 <div id="searchNotice" class="notice"></div>
-
 </div>
 </section>
 
 <div class="wrap">
-
 <section class="categories" aria-label="Categories">
-
-<a class="cat" href="category.html?category=Properties">
-<span class="ico">🏠</span>Properties
-</a>
-
-<a class="cat" href="category.html?category=Vehicles">
-<span class="ico">🚙</span>Vehicles
-</a>
-
-<a class="cat" href="category.html?category=Vehicle%20Parts">
-<span class="ico">⚙️</span>Vehicle Parts
-</a>
-
-<a class="cat" href="category.html?category=Gadgets">
-<span class="ico">📱</span>Gadgets
-</a>
-
-<a class="cat" href="category.html?category=Electronics">
-<span class="ico">💻</span>Electronics
-</a>
-
-<a class="cat" href="category.html?category=Shortlets">
-<span class="ico">🛏️</span>Shortlets
-</a>
-
-<a class="cat" href="category.html?category=Building%20Materials">
-<span class="ico">🧱</span>Building Materials
-</a>
-
-<a class="cat" href="category.html?category=General%20Goods">
-<span class="ico">🛒</span>General Goods
-</a>
-
+<a class="cat" href="category.html?category=Properties"><span class="ico">🏠</span>Properties</a>
+<a class="cat" href="category.html?category=Vehicles"><span class="ico">🚙</span>Vehicles</a>
+<a class="cat" href="category.html?category=Vehicle%20Parts"><span class="ico">⚙️</span>Vehicle Parts</a>
+<a class="cat" href="category.html?category=Gadgets"><span class="ico">📱</span>Gadgets</a>
+<a class="cat" href="category.html?category=Electronics"><span class="ico">💻</span>Electronics</a>
+<a class="cat" href="category.html?category=Shortlets"><span class="ico">🛏️</span>Shortlets</a>
+<a class="cat" href="category.html?category=Building%20Materials"><span class="ico">🧱</span>Building Materials</a>
+<a class="cat" href="category.html?category=General%20Goods"><span class="ico">🛒</span>General Goods</a>
 </section>
 
 <section class="section" id="hotspot">
-
-<div class="section-head">
-<div>
-<h2><span class="flame">🔥</span> LB Hotspot
-<p>Premium Ads for Maximum Visibility</p>
-</h2>
-</div>
-<a class="view" href="premium.html">View All Hotspot Ads →</a>
-</div>
-
+<div class="section-head"><div><h2><span class="flame">🔥</span> LB Hotspot <p>Premium Ads for Maximum Visibility</p></h2></div><a class="view" href="premium.html">View All Hotspot Ads →</a></div>
 <div class="hot-grid">
-
-<article class="listing">
-<div class="photo">
-<img src="property.jpg" alt="Modern house">
-<span class="pill">♛ HOTSPOT</span>
-<span class="heart">♡</span>
+<article class="listing"><div class="photo"><img src="property.jpg" alt="Modern house"><span class="pill">♛ HOTSPOT</span><span class="heart">♡</span></div><div class="info"><h3>4 Bedroom Duplex (For Sale)</h3><div class="location">📍 Lekki, Lagos</div><div class="price">₦350,000,000</div><div class="stats"><span>◉ 1,240 Views</span><span>▣ 56 Contacts</span></div></div></article>
+<article class="listing"><div class="photo"><img src="vehicle.jpg" alt="SUV vehicle"><span class="pill">♛ HOTSPOT</span><span class="heart">♡</span></div><div class="info"><h3>Toyota Prado 2021 (TX-L)</h3><div class="location">📍 Lekki, Lagos</div><div class="price">₦82,000,000</div><div class="stats"><span>◉ 980 Views</span><span>▣ 43 Contacts</span></div></div></article>
+<article class="listing"><div class="photo"><img src="phone.jpg" alt="Premium smartphone"><span class="pill">♛ HOTSPOT</span><span class="heart">♡</span></div><div class="info"><h3>iPhone 15 Pro Max (256GB)</h3><div class="location">📍 Ikeja, Lagos</div><div class="price">₦1,250,000</div><div class="stats"><span>◉ 1,560 Views</span><span>▣ 71 Contacts</span></div></div></article>
+<article class="listing"><div class="photo"><img src="cement.jpg" alt="Bagged cement"><span class="pill">♛ HOTSPOT</span><span class="heart">♡</span></div><div class="info"><h3>Dangote Cement (50kg)</h3><div class="location">📍 Ojota, Lagos</div><div class="price">₦13,000</div><div class="stats"><span>◉ 620 Views</span><span>▣ 28 Contacts</span></div></div></article>
 </div>
-<div class="info">
-<h3>4 Bedroom Duplex (For Sale)</h3>
-<div class="location">📍 Lekki, Lagos</div>
-<div class="price">₦350,000,000</div>
-<div class="stats">
-<span>◉ 1,240 Views</span>
-<span>▣ 56 Contacts</span>
-</div>
-</div>
-</article>
-
-<article class="listing">
-<div class="photo">
-<img src="vehicle.jpg" alt="SUV vehicle">
-<span class="pill">♛ HOTSPOT</span>
-<span class="heart">♡</span>
-</div>
-<div class="info">
-<h3>Toyota Prado 2021 (TX-L)</h3>
-<div class="location">📍 Lekki, Lagos</div>
-<div class="price">₦82,000,000</div>
-<div class="stats">
-<span>◉ 980 Views</span>
-<span>▣ 43 Contacts</span>
-</div>
-</div>
-</article>
-
-<article class="listing">
-<div class="photo">
-<img src="phone.jpg" alt="Premium smartphone">
-<span class="pill">♛ HOTSPOT</span>
-<span class="heart">♡</span>
-</div>
-<div class="info">
-<h3>iPhone 15 Pro Max (256GB)</h3>
-<div class="location">📍 Ikeja, Lagos</div>
-<div class="price">₦1,250,000</div>
-<div class="stats">
-<span>◉ 1,560 Views</span>
-<span>▣ 71 Contacts</span>
-</div>
-</div>
-</article>
-
-<article class="listing">
-<div class="photo">
-<img src="cement.jpg" alt="Bagged cement">
-<span class="pill">♛ HOTSPOT</span>
-<span class="heart">♡</span>
-</div>
-<div class="info">
-<h3>Dangote Cement (50kg)</h3>
-<div class="location">📍 Ojota, Lagos</div>
-<div class="price">₦13,000</div>
-<div class="stats">
-<span>◉ 620 Views</span>
-<span>▣ 28 Contacts</span>
-</div>
-</div>
-</article>
-
-</div>
-
 <div class="dots"><i></i><i></i><i></i><i></i></div>
-
 </section>
 
 <section class="section">
-
-<div class="section-head">
-<h2>▤ Recent Listings</h2>
-<a class="view" href="listings.html">View All Listings →</a>
-</div>
-
+<div class="section-head"><h2>▤ Recent Listings</h2><a class="view" href="listings.html">View All Listings →</a></div>
 <div class="recent-grid">
-
-<article class="listing">
-<div class="photo">
-<img src="recent-car.jpg" alt="Car listing">
-</div>
-<div class="info">
-<h3>Recently listed vehicle</h3>
-<div class="location">📍 Lagos</div>
-</div>
-</article>
-
-<article class="listing">
-<div class="photo">
-<img src="recent-property.jpg" alt="Property listing">
-</div>
-<div class="info">
-<h3>Modern family home</h3>
-<div class="location">📍 Abuja</div>
-</div>
-</article>
-
-<article class="listing">
-<div class="photo">
-<img src="recent-laptop.jpg" alt="Laptop listing">
-</div>
-<div class="info">
-<h3>Premium laptop</h3>
-<div class="location">📍 Ikeja, Lagos</div>
-</div>
-</article>
-
-<article class="listing">
-<div class="photo">
-<img src="recent-shortlet.jpg" alt="Shortlet listing">
-</div>
-<div class="info">
-<h3>Furnished shortlet</h3>
-<div class="location">📍 Lekki, Lagos</div>
-</div>
-</article>
-
-<article class="listing">
-<div class="photo">
-<img src="recent-bricks.jpg" alt="Building materials">
-</div>
-<div class="info">
-<h3>Building materials</h3>
-<div class="location">📍 Ogun</div>
-</div>
-</article>
-
-<article class="listing">
-<div class="photo">
-<img src="recent-tv.jpg" alt="Electronics listing">
-</div>
-<div class="info">
-<h3>Smart television</h3>
-<div class="location">📍 Port Harcourt</div>
-</div>
-</article>
-
+<article class="listing"><div class="photo"><img src="recent-car.jpg" alt="Car listing"></div><div class="info"><h3>Recently listed vehicle</h3><div class="location">📍 Lagos</div></div></article>
+<article class="listing"><div class="photo"><img src="recent-property.jpg" alt="Property listing"></div><div class="info"><h3>Modern family home</h3><div class="location">📍 Abuja</div></div></article>
+<article class="listing"><div class="photo"><img src="recent-laptop.jpg" alt="Laptop listing"></div><div class="info"><h3>Premium laptop</h3><div class="location">📍 Ikeja, Lagos</div></div></article>
+<article class="listing"><div class="photo"><img src="recent-shortlet.jpg" alt="Shortlet listing"></div><div class="info"><h3>Furnished shortlet</h3><div class="location">📍 Lekki, Lagos</div></div></article>
+<article class="listing"><div class="photo"><img src="recent-bricks.jpg" alt="Building materials"></div><div class="info"><h3>Building materials</h3><div class="location">📍 Ogun</div></div></article>
+<article class="listing"><div class="photo"><img src="recent-tv.jpg" alt="Electronics listing"></div><div class="info"><h3>Smart television</h3><div class="location">📍 Port Harcourt</div></div></article>
 </div>
 </section>
 
 <section class="section" id="how">
-<div class="section-head">
-<h2>How LB Market Works</h2>
-</div>
-
+<div class="section-head"><h2>How LB Market Works</h2></div>
 <div class="hot-grid">
-
-<article class="listing info">
-<h3>1. Discover</h3>
-<p>Search by keyword, browse categories and choose the location you need.</p>
-</article>
-
-<article class="listing info">
-<h3>2. Connect</h3>
-<p>Review an advert and contact the advertiser to ask questions.</p>
-</article>
-
-<article class="listing info">
-<h3>3. Advertise</h3>
-<p>Post your advert with accurate details and genuine photographs.</p>
-</article>
-
-<article class="listing info">
-<h3>4. Stay Safe</h3>
-<p>Inspect goods and verify sellers before making payments.</p>
-</article>
-
+<article class="listing info"><h3>1. Discover</h3><p>Search by keyword, browse categories and choose the location you need.</p></article>
+<article class="listing info"><h3>2. Connect</h3><p>Review an advert and contact the advertiser to ask questions.</p></article>
+<article class="listing info"><h3>3. Advertise</h3><p>Post your advert with accurate details and genuine photographs.</p></article>
+<article class="listing info"><h3>4. Stay Safe</h3><p>Inspect goods and verify sellers before making payments.</p></article>
 </div>
 </section>
-
 </div>
 </main>
 
 <footer id="help">
 <div class="foot">
-<div>
-<a class="brand" href="index.html">LB<span>MARKET</span></a>
-<p>Buy. Sell. Rent. Find It All.</p>
-</div>
-
-<div>
-<a href="#how">About</a>　
-<a href="#help">Contact</a>　
-<a href="#help">Safety</a>　
-<a href="#help">Terms</a>　
-<a href="#help">Privacy</a>
-
-<p><small>© 2026 LB Market. Sample listings are for design preview only.</small></p>
-</div>
+<div><a class="brand" href="index.html">LB<span>MARKET</span></a><p>Buy. Sell. Rent. Find It All.</p></div>
+<div><a href="#how">About</a>　<a href="#help">Contact</a>　<a href="#help">Safety</a>　<a href="#help">Terms</a>　<a href="#help">Privacy</a><p><small>© 2026 LB Market. Sample listings are for design preview only.</small></p></div>
 </div>
 </footer>
 
 <script>
-document.getElementById('searchForm').addEventListener('submit',function(e){
-e.preventDefault();
+const categories=[
+"Properties","Vehicles","Vehicle Parts","Gadgets",
+"Electronics","Shortlets","Building Materials","General Goods"
+];
 
-const q=document.getElementById('query').value.trim();
-const location=document.getElementById('location').value;
+const queryInput=document.getElementById("query");
+const suggestionBox=document.getElementById("suggestions");
 
-const params=new URLSearchParams();
+function showSuggestions(){
+ const typed=queryInput.value.trim().toLowerCase();
+ suggestionBox.innerHTML="";
+ if(!typed){suggestionBox.classList.remove("show");return;}
 
-if(q)params.set('q',q);
-if(location)params.set('location',location);
+ const matches=categories.filter(category=>category.toLowerCase().includes(typed));
+ if(!matches.length){suggestionBox.classList.remove("show");return;}
 
-window.location.href='listings.html'+
-(params.toString()?'?'+params.toString():'');
+ matches.forEach(category=>{
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="suggestion";
+  button.innerHTML=category+'<small>LB Market category</small>';
+  button.addEventListener("click",()=>{
+   queryInput.value=category;
+   suggestionBox.classList.remove("show");
+   queryInput.focus();
+  });
+  suggestionBox.appendChild(button);
+ });
+ suggestionBox.classList.add("show");
+}
+
+queryInput.addEventListener("input",showSuggestions);
+queryInput.addEventListener("focus",showSuggestions);
+document.addEventListener("click",event=>{
+ if(!event.target.closest(".search"))suggestionBox.classList.remove("show");
+});
+
+document.getElementById("searchForm").addEventListener("submit",function(event){
+ event.preventDefault();
+ const q=queryInput.value.trim();
+ const location=document.getElementById("location").value;
+ const params=new URLSearchParams();
+ if(q)params.set("q",q);
+ if(location)params.set("location",location);
+
+ const matched=categories.find(category=>category.toLowerCase()===q.toLowerCase());
+ if(matched){params.delete("q");params.set("category",matched);}
+
+ window.location.href="listings.html"+(params.toString()?"?"+params.toString():"");
 });
 </script>
-
 </body>
 </html>
