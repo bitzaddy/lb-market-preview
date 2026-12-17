@@ -14,9 +14,14 @@ Deno.serve(async (req) => {
     if (!path.startsWith(user.id + "/") || path.includes("..")) {
       return json({ error: "Document must be uploaded into your own private folder" }, 400);
     }
-    // Verify that the private object exists before creating a review record.
-    const { error: storageError } = await admin.storage.from("identity-documents").download(path);
-    if (storageError) return json({ error: "Private document upload not found" }, 400);
+    // Confirm object metadata without downloading sensitive document bytes.
+    const segments = path.split("/");
+    if (segments.length !== 2 || !segments[1]) return json({ error: "Invalid private document path" }, 400);
+    const { data: objects, error: storageError } = await admin.storage
+      .from("identity-documents").list(user.id, { search: segments[1], limit: 100 });
+    if (storageError || !objects?.some((object) => object.name === segments[1])) {
+      return json({ error: "Private document upload not found" }, 400);
+    }
     const { data, error } = await admin.from("advertiser_verifications").insert({
       user_id: user.id,
       document_type: body.document_type,
