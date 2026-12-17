@@ -219,6 +219,17 @@ drop trigger if exists profiles_guard_privileges on public.profiles;
 create trigger profiles_guard_privileges before update on public.profiles
 for each row execute function public.guard_profile_privileges();
 
+-- SECURITY DEFINER helper avoids recursive RLS checks when policies inspect roles.
+create or replace function public.current_app_role()
+returns text
+language sql
+stable
+security definer
+set search_path = public
+as $
+  select role from public.profiles where id = auth.uid()
+$;
+
 alter table public.profiles enable row level security;
 alter table public.advertiser_verifications enable row level security;
 alter table public.listings enable row level security;
@@ -236,9 +247,7 @@ alter table public.sales_lead_activities enable row level security;
 drop policy if exists "profiles_read_own_or_admin" on public.profiles;
 create policy "profiles_read_own_or_admin" on public.profiles
 for select to authenticated
-using (id = auth.uid() or exists (
-  select 1 from public.profiles p where p.id = auth.uid() and p.role in ('admin','sales')
-));
+using (id = auth.uid() or public.current_app_role() in ('admin','sales'));
 drop policy if exists "profiles_update_own" on public.profiles;
 create policy "profiles_update_own" on public.profiles
 for update to authenticated using (id = auth.uid()) with check (id = auth.uid());
@@ -249,9 +258,7 @@ create policy "verification_insert_own" on public.advertiser_verifications
 for insert to authenticated with check (user_id = auth.uid() and review_status = 'pending');
 drop policy if exists "verification_read_own_or_admin" on public.advertiser_verifications;
 create policy "verification_read_own_or_admin" on public.advertiser_verifications
-for select to authenticated using (user_id = auth.uid() or exists (
-  select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'
-));
+for select to authenticated using (user_id = auth.uid() or public.current_app_role() = 'admin');
 drop policy if exists "verification_admin_update" on public.advertiser_verifications;
 create policy "verification_admin_update" on public.advertiser_verifications
 for update to authenticated using (exists (
@@ -279,7 +286,7 @@ with check (user_id = auth.uid() and status in ('draft','pending_review','reject
 drop policy if exists "listings_admin_manage" on public.listings;
 create policy "listings_admin_manage" on public.listings
 for all to authenticated
-using (exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'))
+using (public.current_app_role() = 'admin')
 with check (exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'));
 
 drop policy if exists "listing_media_read_for_visible_listing" on public.listing_media;
@@ -343,9 +350,7 @@ for insert to authenticated with check (user_id = auth.uid() and completion_stat
 -- Internal sales team data is private.
 drop policy if exists "sales_leads_sales_admin_access" on public.sales_leads;
 create policy "sales_leads_sales_admin_access" on public.sales_leads
-for all to authenticated using (exists (
-  select 1 from public.profiles p where p.id = auth.uid() and p.role in ('sales','admin')
-)) with check (exists (
+for all to authenticated using (public.current_app_role() in ('sales','admin')) with check (exists (
   select 1 from public.profiles p where p.id = auth.uid() and p.role in ('sales','admin')
 ));
 drop policy if exists "sales_activities_sales_admin_access" on public.sales_lead_activities;
