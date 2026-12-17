@@ -272,7 +272,18 @@ alter table public.sales_lead_activities enable row level security;
 drop policy if exists "profiles_read_own_or_admin" on public.profiles;
 create policy "profiles_read_own_or_admin" on public.profiles
 for select to authenticated
-using (id = auth.uid() or public.current_app_role() in ('admin','sales'));
+using (
+  id = auth.uid()
+  or public.current_app_role() = 'admin'
+  or (
+    public.current_app_role() = 'sales'
+    and exists (
+      select 1 from public.sales_leads sl
+      where sl.advertiser_id = profiles.id
+        and (sl.assigned_to = auth.uid() or sl.assigned_to is null)
+    )
+  )
+);
 drop policy if exists "profiles_update_own" on public.profiles;
 create policy "profiles_update_own" on public.profiles
 for update to authenticated using (id = auth.uid()) with check (id = auth.uid());
@@ -405,11 +416,37 @@ for insert to authenticated with check (user_id = auth.uid() and completion_stat
 
 -- Internal sales team data is private.
 drop policy if exists "sales_leads_sales_admin_access" on public.sales_leads;
-create policy "sales_leads_sales_admin_access" on public.sales_leads
-for all to authenticated using (public.current_app_role() in ('sales','admin')) with check (public.current_app_role() in ('sales','admin'));
+drop policy if exists "sales_leads_read_assigned" on public.sales_leads;
+create policy "sales_leads_read_assigned" on public.sales_leads
+for select to authenticated using (
+  public.current_app_role() = 'admin'
+  or (public.current_app_role() = 'sales' and (assigned_to = auth.uid() or assigned_to is null))
+);
+drop policy if exists "sales_leads_update_assigned" on public.sales_leads;
+create policy "sales_leads_update_assigned" on public.sales_leads
+for update to authenticated
+using (public.current_app_role() = 'admin' or (public.current_app_role() = 'sales' and (assigned_to = auth.uid() or assigned_to is null)))
+with check (public.current_app_role() = 'admin' or (public.current_app_role() = 'sales' and assigned_to = auth.uid()));
+drop policy if exists "sales_leads_admin_insert" on public.sales_leads;
+create policy "sales_leads_admin_insert" on public.sales_leads
+for insert to authenticated with check (public.current_app_role() = 'admin');
+
 drop policy if exists "sales_activities_sales_admin_access" on public.sales_lead_activities;
-create policy "sales_activities_sales_admin_access" on public.sales_lead_activities
-for all to authenticated using (public.current_app_role() in ('sales','admin')) with check (public.current_app_role() in ('sales','admin'));
+drop policy if exists "sales_activities_read_assigned" on public.sales_lead_activities;
+create policy "sales_activities_read_assigned" on public.sales_lead_activities
+for select to authenticated using (
+  public.current_app_role() = 'admin'
+  or exists (select 1 from public.sales_leads sl where sl.id = lead_id and sl.assigned_to = auth.uid() and public.current_app_role() = 'sales')
+);
+drop policy if exists "sales_activities_insert_assigned" on public.sales_lead_activities;
+create policy "sales_activities_insert_assigned" on public.sales_lead_activities
+for insert to authenticated with check (
+  actor_id = auth.uid()
+  and (
+    public.current_app_role() = 'admin'
+    or exists (select 1 from public.sales_leads sl where sl.id = lead_id and sl.assigned_to = auth.uid() and public.current_app_role() = 'sales')
+  )
+);
 
 
 -- Private listing media bucket; public display URLs should be issued by a
