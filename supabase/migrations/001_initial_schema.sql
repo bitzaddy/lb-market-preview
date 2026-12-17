@@ -473,5 +473,6 @@ create index if not exists listings_public_search_idx on public.listings (catego
 create index if not exists listings_owner_idx on public.listings (user_id,created_at desc);
 create index if not exists listing_events_listing_time_idx on public.listing_events (listing_id,occurred_at desc);
 create index if not exists listing_events_source_idx on public.listing_events (source,occurred_at desc);
+create unique index if not exists reward_task_source_reference_unique on public.reward_transactions(source,source_reference) where source = 'task' and source_reference is not null;
 create index if not exists verification_user_status_idx on public.advertiser_verifications (user_id,review_status);
 create index if not exists sales_leads_assignee_status_idx on public.sales_leads (assigned_to,lead_status,created_at desc);
