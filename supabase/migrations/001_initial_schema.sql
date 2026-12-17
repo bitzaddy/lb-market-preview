@@ -253,6 +253,29 @@ create policy "profiles_update_own" on public.profiles
 for update to authenticated using (id = auth.uid()) with check (id = auth.uid());
 
 -- Verification records and private ID paths are never publicly readable.
+
+drop policy if exists "profiles_admin_update" on public.profiles;
+create policy "profiles_admin_update" on public.profiles
+for update to authenticated
+using (public.current_app_role() = 'admin')
+with check (public.current_app_role() = 'admin');
+
+create or replace function public.sync_verification_status()
+returns trigger language plpgsql security definer set search_path = public as $
+begin
+  if tg_op = 'INSERT' then
+    update public.profiles set verification_status = 'pending' where id = new.user_id;
+  elsif tg_op = 'UPDATE' and new.review_status in ('approved','rejected') then
+    update public.profiles set verification_status = new.review_status where id = new.user_id;
+  end if;
+  return new;
+end;
+$;
+drop trigger if exists verification_status_sync on public.advertiser_verifications;
+create trigger verification_status_sync
+after insert or update of review_status on public.advertiser_verifications
+for each row execute function public.sync_verification_status();
+
 drop policy if exists "verification_insert_own" on public.advertiser_verifications;
 create policy "verification_insert_own" on public.advertiser_verifications
 for insert to authenticated with check (user_id = auth.uid() and review_status = 'pending');
@@ -336,6 +359,33 @@ for all to authenticated using (public.current_app_role() in ('sales','admin')) 
 drop policy if exists "sales_activities_sales_admin_access" on public.sales_lead_activities;
 create policy "sales_activities_sales_admin_access" on public.sales_lead_activities
 for all to authenticated using (public.current_app_role() in ('sales','admin')) with check (public.current_app_role() in ('sales','admin'));
+
+
+-- Private listing media bucket; public display URLs should be issued by a
+-- server-side function only after checking that the listing is published.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('listing-media','listing-media',false,20971520,
+  array['image/jpeg','image/png','image/webp','video/mp4'])
+on conflict (id) do nothing;
+
+drop policy if exists "listing_media_upload_own_folder" on storage.objects;
+create policy "listing_media_upload_own_folder" on storage.objects
+for insert to authenticated with check (
+  bucket_id = 'listing-media'
+  and (storage.foldername(name))[1] = auth.uid()::text
+);
+drop policy if exists "listing_media_storage_read_owner_admin" on storage.objects;
+create policy "listing_media_storage_read_owner_admin" on storage.objects
+for select to authenticated using (
+  bucket_id = 'listing-media'
+  and ((storage.foldername(name))[1] = auth.uid()::text or public.current_app_role() = 'admin')
+);
+drop policy if exists "listing_media_storage_delete_owner" on storage.objects;
+create policy "listing_media_storage_delete_owner" on storage.objects
+for delete to authenticated using (
+  bucket_id = 'listing-media'
+  and (storage.foldername(name))[1] = auth.uid()::text
+);
 
 -- Private bucket for identity documents. Never make this bucket public.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
