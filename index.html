@@ -275,6 +275,32 @@ document.getElementById("searchForm").addEventListener("submit",function(event){
 
  window.location.href="listings.html"+(params.toString()?"?"+params.toString():"");
 });
+
+document.querySelectorAll('#hotspot .listing, .recent-grid .listing').forEach(card=>{
+  card.setAttribute('role','link');
+  card.setAttribute('tabindex','0');
+  card.style.cursor='pointer';
+  const openAdvert=()=>{
+    const params=new URLSearchParams();
+    const title=card.querySelector('h3')?.textContent?.trim()||'LB Market advert';
+    const area=card.querySelector('.location')?.textContent?.replace('📍','').trim()||'Nigeria';
+    const priceText=card.querySelector('.price')?.textContent||'';
+    const price=priceText.replace(/[^0-9]/g,'');
+    const image=card.querySelector('img')?.getAttribute('src')||'';
+    params.set('title',title);params.set('area',area);
+    params.set('category','Marketplace advert');
+    if(price)params.set('price',price);
+    if(image)params.set('image',image);
+    window.location.href='listing.html?'+params.toString();
+  };
+  card.addEventListener('click',event=>{
+    if(event.target.closest('.heart'))return;
+    openAdvert();
+  });
+  card.addEventListener('keydown',event=>{
+    if(event.key==='Enter'||event.key===' '){event.preventDefault();openAdvert();}
+  });
+});
 </script>
 </body>
 </html>
