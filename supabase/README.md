@@ -25,6 +25,15 @@ The current GitHub Pages website is a static preview. This migration defines the
 - Listing analytics writes are intentionally reserved for a trusted server/Edge Function. Do not expose a Supabase service-role key in browser JavaScript.
 - LB Media remains a separate service. The schema only has a controlled campaign reference for eligible LB Media tasks; it does not merge the platforms.
 
+## Edge Functions prepared in this branch
+
+- `submit-verification`: accepts metadata for an already-uploaded private identity document and creates a pending review record.
+- `publish-listing`: lets a verified advertiser submit an advert for review and lets an admin publish/reject pending adverts.
+- `review-verification`: admin-only identity review endpoint.
+- `track-listing-event`: records approved event types for published adverts; apply provider-level rate limiting/CAPTCHA before public production use.
+
+Set `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and a restrictive `ALLOWED_ORIGIN` in the Edge Function environment. The service-role key must never be placed in browser code. These functions are starter implementations and still require execution tests and security review.
+
 ## Setup required before live use
 
 1. Create a Supabase project in the owner's account.
