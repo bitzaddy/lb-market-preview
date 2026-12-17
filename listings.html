@@ -284,7 +284,7 @@ gap:10px;
 <h1>Find What You're Looking For</h1>
 
 <p class="subtitle">
-Explore listings across all 36 Nigerian states and the FCT.
+Browse adverts across Nigeria. Viewing listings and contacting advertisers is free; create an account when you want to post.
 </p>
 
 <form class="searchbox" id="searchForm">
@@ -346,14 +346,12 @@ autocomplete="off"
 
 <select id="category">
 <option value="">All Categories</option>
-<option>Properties</option>
-<option>Vehicles</option>
-<option>Vehicle Parts</option>
-<option>Gadgets</option>
+<option>Property</option>
+<option>Cars</option>
+<option>Computers &amp; Laptops</option>
+<option>Mobile Phones &amp; Accessories</option>
+<option>Jobs &amp; Services</option>
 <option>Electronics</option>
-<option>Shortlets</option>
-<option>Building Materials</option>
-<option>General Goods</option>
 </select>
 
 <select id="sort">
@@ -391,16 +389,7 @@ Buy. Sell. Rent. Find It All.
 
 <script>
 
-const categories = [
-"Properties",
-"Vehicles",
-"Vehicle Parts",
-"Gadgets",
-"Electronics",
-"Shortlets",
-"Building Materials",
-"General Goods"
-];
+const categories = ["Property","Cars","Computers & Laptops","Mobile Phones & Accessories","Jobs & Services","Electronics"];
 
 const params = new URLSearchParams(window.location.search);
 
@@ -511,7 +500,7 @@ const message = document.createElement("p");
 
 message.textContent = location
 ? "There are no listings available in " + location + " yet. Be the first to advertise here."
-: "There are no matching adverts yet. Be the first to advertise on LB Market.";
+: "No live adverts match this search yet. Be the first to advertise on LB Market.";
 
 const link = document.createElement("a");
 link.href = "post-ad.html";
