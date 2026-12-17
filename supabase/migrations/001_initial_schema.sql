@@ -152,7 +152,8 @@ create table if not exists public.sales_leads (
   lead_status text not null default 'new' check (lead_status in ('new','awaiting_contact','contacted','follow_up','converted','unsuccessful')),
   next_follow_up_at timestamptz,
   created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
+  updated_at timestamptz not null default now(),
+  constraint sales_leads_listing_unique unique (listing_id)
 );
 
 create table if not exists public.sales_lead_activities (
@@ -179,6 +180,23 @@ for each row execute function public.set_updated_at();
 drop trigger if exists listings_set_updated_at on public.listings;
 create trigger listings_set_updated_at before update on public.listings
 for each row execute function public.set_updated_at();
+
+create or replace function public.create_sales_lead_for_published_listing()
+returns trigger language plpgsql security definer set search_path = public as $
+begin
+  if new.status = 'published' and old.status is distinct from 'published' then
+    insert into public.sales_leads (listing_id, advertiser_id, lead_status)
+    values (new.id, new.user_id, 'new')
+    on conflict (listing_id) do nothing;
+  end if;
+  return new;
+end;
+$;
+drop trigger if exists listing_published_create_sales_lead on public.listings;
+create trigger listing_published_create_sales_lead
+after update of status on public.listings
+for each row execute function public.create_sales_lead_for_published_listing();
+
 drop trigger if exists sales_leads_set_updated_at on public.sales_leads;
 create trigger sales_leads_set_updated_at before update on public.sales_leads
 for each row execute function public.set_updated_at();
