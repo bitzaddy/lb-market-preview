@@ -261,19 +261,13 @@ create policy "verification_read_own_or_admin" on public.advertiser_verification
 for select to authenticated using (user_id = auth.uid() or public.current_app_role() = 'admin');
 drop policy if exists "verification_admin_update" on public.advertiser_verifications;
 create policy "verification_admin_update" on public.advertiser_verifications
-for update to authenticated using (exists (
-  select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'
-)) with check (exists (
-  select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'
-));
+for update to authenticated using (public.current_app_role() = 'admin') with check (public.current_app_role() = 'admin');
 
 -- Public visitors can read published adverts; owners can read their own.
 drop policy if exists "listings_public_read_published" on public.listings;
 create policy "listings_public_read_published" on public.listings
 for select to anon, authenticated
-using (status = 'published' or user_id = auth.uid() or exists (
-  select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'
-));
+using (status = 'published' or user_id = auth.uid() or public.current_app_role() = 'admin');
 drop policy if exists "listings_insert_own_draft" on public.listings;
 create policy "listings_insert_own_draft" on public.listings
 for insert to authenticated
@@ -287,14 +281,14 @@ drop policy if exists "listings_admin_manage" on public.listings;
 create policy "listings_admin_manage" on public.listings
 for all to authenticated
 using (public.current_app_role() = 'admin')
-with check (exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'));
+with check (public.current_app_role() = 'admin');
 
 drop policy if exists "listing_media_read_for_visible_listing" on public.listing_media;
 create policy "listing_media_read_for_visible_listing" on public.listing_media
 for select to anon, authenticated using (exists (
   select 1 from public.listings l where l.id = listing_id
   and (l.status = 'published' or l.user_id = auth.uid()
-       or exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'))
+       or public.current_app_role() = 'admin')
 ));
 drop policy if exists "listing_media_owner_manage" on public.listing_media;
 create policy "listing_media_owner_manage" on public.listing_media
@@ -310,39 +304,27 @@ drop policy if exists "listing_events_owner_read" on public.listing_events;
 create policy "listing_events_owner_read" on public.listing_events
 for select to authenticated using (exists (
   select 1 from public.listings l where l.id = listing_id and l.user_id = auth.uid()
-) or exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'));
+) or public.current_app_role() = 'admin');
 
 drop policy if exists "membership_read_own_or_admin" on public.membership_subscriptions;
 create policy "membership_read_own_or_admin" on public.membership_subscriptions
-for select to authenticated using (user_id = auth.uid() or exists (
-  select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'
-));
+for select to authenticated using (user_id = auth.uid() or public.current_app_role() = 'admin');
 
 drop policy if exists "reward_balance_read_own_or_admin" on public.reward_balances;
 create policy "reward_balance_read_own_or_admin" on public.reward_balances
-for select to authenticated using (user_id = auth.uid() or exists (
-  select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'
-));
+for select to authenticated using (user_id = auth.uid() or public.current_app_role() = 'admin');
 drop policy if exists "reward_transactions_read_own_or_admin" on public.reward_transactions;
 create policy "reward_transactions_read_own_or_admin" on public.reward_transactions
-for select to authenticated using (user_id = auth.uid() or exists (
-  select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'
-));
+for select to authenticated using (user_id = auth.uid() or public.current_app_role() = 'admin');
 drop policy if exists "reward_tasks_read_active" on public.reward_tasks;
 create policy "reward_tasks_read_active" on public.reward_tasks
 for select to anon, authenticated using (status = 'active');
 drop policy if exists "reward_tasks_admin_manage" on public.reward_tasks;
 create policy "reward_tasks_admin_manage" on public.reward_tasks
-for all to authenticated using (exists (
-  select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'
-)) with check (exists (
-  select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'
-));
+for all to authenticated using (public.current_app_role() = 'admin') with check (public.current_app_role() = 'admin');
 drop policy if exists "task_completion_read_own_or_admin" on public.reward_task_completions;
 create policy "task_completion_read_own_or_admin" on public.reward_task_completions
-for select to authenticated using (user_id = auth.uid() or exists (
-  select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'
-));
+for select to authenticated using (user_id = auth.uid() or public.current_app_role() = 'admin');
 drop policy if exists "task_completion_submit_own" on public.reward_task_completions;
 create policy "task_completion_submit_own" on public.reward_task_completions
 for insert to authenticated with check (user_id = auth.uid() and completion_status = 'submitted');
@@ -350,16 +332,10 @@ for insert to authenticated with check (user_id = auth.uid() and completion_stat
 -- Internal sales team data is private.
 drop policy if exists "sales_leads_sales_admin_access" on public.sales_leads;
 create policy "sales_leads_sales_admin_access" on public.sales_leads
-for all to authenticated using (public.current_app_role() in ('sales','admin')) with check (exists (
-  select 1 from public.profiles p where p.id = auth.uid() and p.role in ('sales','admin')
-));
+for all to authenticated using (public.current_app_role() in ('sales','admin')) with check (public.current_app_role() in ('sales','admin'));
 drop policy if exists "sales_activities_sales_admin_access" on public.sales_lead_activities;
 create policy "sales_activities_sales_admin_access" on public.sales_lead_activities
-for all to authenticated using (exists (
-  select 1 from public.profiles p where p.id = auth.uid() and p.role in ('sales','admin')
-)) with check (exists (
-  select 1 from public.profiles p where p.id = auth.uid() and p.role in ('sales','admin')
-));
+for all to authenticated using (public.current_app_role() in ('sales','admin')) with check (public.current_app_role() in ('sales','admin'));
 
 -- Private bucket for identity documents. Never make this bucket public.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
@@ -378,7 +354,7 @@ create policy "identity_docs_read_own_or_admin" on storage.objects
 for select to authenticated using (
   bucket_id = 'identity-documents'
   and ((storage.foldername(name))[1] = auth.uid()::text
-       or exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin'))
+       or public.current_app_role() = 'admin')
 );
 drop policy if exists "identity_docs_delete_own_pending" on storage.objects;
 create policy "identity_docs_delete_own_pending" on storage.objects
