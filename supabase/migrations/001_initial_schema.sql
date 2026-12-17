@@ -313,7 +313,11 @@ for each row execute function public.sync_verification_status();
 
 drop policy if exists "verification_insert_own" on public.advertiser_verifications;
 create policy "verification_insert_own" on public.advertiser_verifications
-for insert to authenticated with check (user_id = auth.uid() and review_status = 'pending');
+for insert to authenticated with check (
+  user_id = auth.uid()
+  and review_status = 'pending'
+  and document_path like auth.uid()::text || '/%'
+);
 drop policy if exists "verification_read_own_or_admin" on public.advertiser_verifications;
 create policy "verification_read_own_or_admin" on public.advertiser_verifications
 for select to authenticated using (user_id = auth.uid() or public.current_app_role() = 'admin');
