@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Advert details | LB Market</title>
+<style>
+:root{--navy:#071d3d;--orange:#ff7900;--ink:#14213a;--muted:#667085;--line:#e6eaf0}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--ink);background:#f7f8fb}a{text-decoration:none;color:inherit}
+header{background:var(--navy);color:#fff;padding:16px 5%;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:900;font-size:24px}.brand span{color:var(--orange)}
+.btn{display:inline-block;background:var(--orange);color:#fff;padding:12px 16px;border-radius:8px;font-weight:700;border:0;cursor:pointer}.outline{background:#fff;color:var(--navy);border:1px solid var(--line)}
+main{max-width:1100px;margin:25px auto;padding:0 18px}.crumb{font-size:13px;color:var(--muted);margin-bottom:18px}.layout{display:grid;grid-template-columns:1.5fr 1fr;gap:20px}.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px}.gallery{background:#e9edf3;border-radius:10px;overflow:hidden;min-height:300px;display:grid;place-items:center}.gallery img{width:100%;max-height:480px;object-fit:cover}.price{font-size:28px;font-weight:900;color:#e95b00;margin:12px 0}.muted{color:var(--muted);font-size:14px;line-height:1.6}.actions{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}.pill{display:inline-block;background:#f0f3f8;border-radius:20px;padding:6px 10px;font-size:12px;margin:4px 4px 4px 0}.seller{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}.notice{background:#fff5e9;padding:12px;border-radius:8px;font-size:12px;color:#78400b;margin-top:14px}
+@media(max-width:750px){.layout{grid-template-columns:1fr}.gallery{min-height:220px}main{margin:16px auto}.panel{padding:15px}}
+</style></head><body>
+<header><a class="brand" href="index.html">LB<span>MARKET</span></a><a class="btn" href="post-ad.html">Post Ad +</a></header>
+<main><div class="crumb"><a href="index.html">Home</a> / <a href="listings.html">Listings</a> / Advert details</div>
+<div class="layout"><section class="panel"><div class="gallery"><img id="photo" src="recent-property.jpg" alt="Advert photograph"></div><div id="tags"></div><h1 id="title">Advert title</h1><div class="muted" id="place">Location will appear here</div><div class="price" id="price">Call for price</div><h3>Description</h3><p id="description" class="muted">Advert description will appear here.</p><div class="actions"><button class="btn outline" id="share">Share advert</button><button class="btn outline" id="copy">Copy link</button></div><div class="notice">Safety reminder: inspect the item or property, verify the advertiser and agree on safe payment arrangements. LB Market does not hold buyer payments in this launch phase.</div></section>
+<aside class="panel"><h2>Contact advertiser</h2><p class="muted">Contact the advertiser directly. You do not need an LB Market account to enquire.</p><div class="actions"><a class="btn" id="whatsapp" href="#" target="_blank" rel="noopener">WhatsApp advertiser</a><a class="btn outline" id="phone" href="#">Call advertiser</a></div><div class="seller"><strong id="seller">Advertiser</strong><p class="muted" id="reference">Reference: pending live listing connection</p></div><div class="notice">This page is a front-end template. Real advert details and contact information will load from the marketplace database once connected.</div></aside></div></main>
+<script>
+const p=new URLSearchParams(location.search);
+const get=(key,fallback)=>p.get(key)||fallback;
+const title=get("title","Advert title");
+const price=get("price","");
+const phone=get("phone","");
+const category=get("category","Marketplace advert");
+const reference=get("ref","LB-PREVIEW");
+const url=location.href;
+document.title=title+" | LB Market";
+document.getElementById("title").textContent=title;
+document.getElementById("place").textContent="📍 "+get("area","Nigeria");
+document.getElementById("description").textContent=get("description","Full advert details will appear here when connected to live listings.");
+document.getElementById("seller").textContent=get("seller","Advertiser details");
+document.getElementById("reference").textContent="Reference: "+reference;
+document.getElementById("price").textContent=price?"₦"+Number(price).toLocaleString("en-NG"):get("priceType","Call for price");
+document.getElementById("tags").innerHTML='<span class="pill">'+category+'</span><span class="pill">'+get("condition","Advert")+'</span>';
+if(p.get("image"))document.getElementById("photo").src=p.get("image");
+const message="Hello, I'm enquiring about "+title+" (Ref: "+reference+"). Advertised price: "+(price?"₦"+Number(price).toLocaleString("en-NG"):get("priceType","Call for price"))+". Is it still available, and is the price negotiable? "+url;
+document.getElementById("whatsapp").href=phone?"https://wa.me/"+phone.replace(/\D/g,"")+"?text="+encodeURIComponent(message):"https://wa.me/?text="+encodeURIComponent(message);
+document.getElementById("phone").href=phone?"tel:"+phone:"#";
+document.getElementById("share").onclick=async()=>{if(navigator.share){try{await navigator.share({title, text:"See this advert on LB Market",url})}catch(e){}}else{await navigator.clipboard.writeText(url);alert("Link copied.");}};
+document.getElementById("copy").onclick=async()=>{await navigator.clipboard.writeText(url);alert("Advert link copied.");};
+</script></body></html>
