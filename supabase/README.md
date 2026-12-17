@@ -4,7 +4,8 @@ The current GitHub Pages website is a static preview. This migration defines the
 
 ## What this migration creates
 
-- Advertiser profiles and roles (advertiser, sales, admin).
+- Advertiser profiles and roles (advertiser, sales, admin), with residential addresses isolated in a private table.
+- A minimal public advertiser contact-card view that excludes residential addresses and identity documents.
 - Individual/business identity verification records.
 - Marketplace listings for the six agreed launch categories.
 - Listing media and private analytics event records.
@@ -17,7 +18,9 @@ The current GitHub Pages website is a static preview. This migration defines the
 
 - Public visitors can read published listings only.
 - Advertisers can create draft listings and manage their own eligible drafts; publication is reserved for admin review.
+- Publishing a listing automatically creates a private sales-team lead.
 - Identity documents are stored in a private bucket, never in public listing storage.
+- Listing media is also stored in a private bucket; public media URLs should be issued as short-lived signed URLs by a trusted server function after checking listing publication status.
 - Advertisers cannot grant themselves admin/sales roles or approve their own verification status.
 - Listing analytics writes are intentionally reserved for a trusted server/Edge Function. Do not expose a Supabase service-role key in browser JavaScript.
 - LB Media remains a separate service. The schema only has a controlled campaign reference for eligible LB Media tasks; it does not merge the platforms.
