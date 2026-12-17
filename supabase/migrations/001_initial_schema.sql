@@ -15,9 +15,15 @@ create table if not exists public.profiles (
   state text,
   lga text,
   area text,
-  residential_address text,
   role text not null default 'advertiser' check (role in ('advertiser','sales','admin')),
   verification_status text not null default 'not_submitted' check (verification_status in ('not_submitted','pending','approved','rejected')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.profile_private_details (
+  user_id uuid primary key references public.profiles(id) on delete cascade,
+  residential_address text,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -231,6 +237,7 @@ as $
 $;
 
 alter table public.profiles enable row level security;
+alter table public.profile_private_details enable row level security;
 alter table public.advertiser_verifications enable row level security;
 alter table public.listings enable row level security;
 alter table public.listing_media enable row level security;
@@ -251,6 +258,16 @@ using (id = auth.uid() or public.current_app_role() in ('admin','sales'));
 drop policy if exists "profiles_update_own" on public.profiles;
 create policy "profiles_update_own" on public.profiles
 for update to authenticated using (id = auth.uid()) with check (id = auth.uid());
+
+drop policy if exists "private_details_read_own_or_admin" on public.profile_private_details;
+create policy "private_details_read_own_or_admin" on public.profile_private_details
+for select to authenticated using (user_id = auth.uid() or public.current_app_role() = 'admin');
+drop policy if exists "private_details_insert_own" on public.profile_private_details;
+create policy "private_details_insert_own" on public.profile_private_details
+for insert to authenticated with check (user_id = auth.uid());
+drop policy if exists "private_details_update_own" on public.profile_private_details;
+create policy "private_details_update_own" on public.profile_private_details
+for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
 
 -- Verification records and private ID paths are never publicly readable.
 
@@ -305,6 +322,18 @@ create policy "listings_admin_manage" on public.listings
 for all to authenticated
 using (public.current_app_role() = 'admin')
 with check (public.current_app_role() = 'admin');
+
+-- Minimal public contact card: only advertisers with a published listing
+-- appear here. Residential address and identity documents are excluded.
+create or replace view public.advertiser_public_profiles as
+select p.id, p.account_type, p.full_name, p.business_name, p.phone,
+       p.whatsapp_phone, p.state
+from public.profiles p
+where exists (
+  select 1 from public.listings l
+  where l.user_id = p.id and l.status = 'published'
+);
+grant select on public.advertiser_public_profiles to anon, authenticated;
 
 drop policy if exists "listing_media_read_for_visible_listing" on public.listing_media;
 create policy "listing_media_read_for_visible_listing" on public.listing_media
