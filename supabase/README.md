@@ -33,6 +33,7 @@ The current GitHub Pages website is a static preview. This migration defines the
 - `track-listing-event`: records approved event types for published adverts; apply provider-level rate limiting/CAPTCHA before public production use.
 - `submit-task-completion`: lets eligible Basic members submit a completion for an active reward task.
 - `review-task-completion`: admin verification endpoint that issues the configured reward idempotently.
+- `sales-lead-action`: staff-only lead claiming/assignment, status updates, follow-up scheduling and activity logging.
 
 Set `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and a restrictive `ALLOWED_ORIGIN` in the Edge Function environment. The service-role key must never be placed in browser code. These functions are starter implementations and still require execution tests and security review.
 
